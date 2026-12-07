@@ -1,6 +1,6 @@
 from crewai import Agent, LLM
 llm=LLM(
-    model="groq/llama-3.3-70b-versatile",
+    model="groq/openai/gpt-oss-20b",
     temperature=0.0
 )
 trader_agent=Agent(

@@ -2,7 +2,7 @@ from crewai import Agent,LLM
 from tools.stock_research_tool import get_stock_price
 #initialize the llm
 llm=LLM(
-    model="groq/llama-3.3-70b-versatile",
+    model="groq/openai/gpt-oss-20b",
     temperature=0.0
 )
 analyst_agent=Agent(
