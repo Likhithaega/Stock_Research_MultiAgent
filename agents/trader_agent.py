@@ -1,7 +1,18 @@
+import os
+
 from crewai import Agent, LLM
-llm=LLM(
-    model="groq/openai/gpt-oss-20b",
-    temperature=0.0
+from dotenv import load_dotenv
+
+load_dotenv()
+if os.getenv("GROQ_API_KEY") and not os.getenv("OPENAI_API_KEY"):
+    os.environ["OPENAI_API_KEY"] = os.getenv("GROQ_API_KEY")
+
+llm = LLM(
+    model="openai/gpt-oss-20b",
+    base_url="https://api.groq.com/openai/v1",
+    api_key=os.getenv("GROQ_API_KEY"),
+    temperature=0.0,
+    max_tokens=800,
 )
 trader_agent=Agent(
     role="Strategic Stock Trader",
